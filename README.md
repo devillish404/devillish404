@@ -5,11 +5,11 @@
 -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-compact-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/header-compact-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img src="assets/header-dark.svg" width="100%" alt="Terminal window. whoami prints: Nidesh Ahilan, devillish404, Computer Science 3rd year at BITS Pilani. I build software that fails closed. Next stop: low-level C++. Below it, pahole draws a 64-byte struct devillish404 as one cache line: identity, five shipped projects, a Codeforces rating, two learning topics, and 16 bytes of padding reserved for an order book engine that isn't built yet.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-compact-dark.svg?v=2">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/header-compact-light.svg?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg?v=2">
+  <img src="assets/header-dark.svg?v=2" width="100%" alt="Terminal window. whoami prints: Nidesh Ahilan, devillish404, Computer Science 3rd year at BITS Pilani. I build software that fails closed. Next stop: low-level C++. Below it, pahole draws a 64-byte struct devillish404 as one cache line: identity, five shipped projects, a Codeforces rating, two learning topics, and 16 bytes of padding reserved for an order book engine that isn't built yet.">
 </picture>
 
 I'm a third-year Computer Science student at BITS Pilani. Most of what I've shipped so far is product engineering: the official BOSM 2026 website (BITS Pilani's sports fest) and a real-time 1v1 coding-duel platform. On the ML side, I've worked on a cross-city crime-prediction study that's being written up as an IEEE paper. The work I'm proudest of is about **correctness when things go wrong**: a payments engine you can `kill -9` mid-payment and it still won't pay twice.
@@ -19,11 +19,11 @@ That's the thread I'm following down the stack, toward low-level C++ and the int
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/audit-compact-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/audit-compact-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/audit-light.svg">
-  <img src="assets/audit-dark.svg" width="100%" alt="Audit table. paypilot, bosm, code_duel, entity_res, atm_paper: executed. cf_rating: reconciled weekly from the Codeforces API. order_book: pending, not claimed. Summary: 0 claims without evidence.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/audit-compact-dark.svg?v=2">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/audit-compact-light.svg?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="assets/audit-light.svg?v=2">
+  <img src="assets/audit-dark.svg?v=2" width="100%" alt="Audit table. paypilot, bosm, code_duel, entity_res, atm_paper: executed. cf_rating: reconciled weekly from the Codeforces API. order_book: pending, not claimed. Summary: 0 claims without evidence.">
 </picture>
 
 <sub>Every line on this page maps to a repo, a commit count or a public API. Anything I can't back up yet is marked <b>PENDING</b> rather than listed as a skill. That rule comes from PayPilot, below.</sub>
