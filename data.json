@@ -31,6 +31,11 @@
       "evidence": "public fork"
     },
     {
+      "item": "atm_paper",
+      "state": "EXECUTED",
+      "evidence": "public fork · IEEE paper draft"
+    },
+    {
       "item": "cf_rating",
       "state": "RECONCILED",
       "evidence": "{cf_rating} · {cf_rank} · Codeforces API, weekly"

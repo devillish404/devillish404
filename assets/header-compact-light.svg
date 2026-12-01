@@ -20,11 +20,11 @@
 <text x="20" y="248" class="m" font-size="14" fill="#1f2328"><tspan fill="#1a7f37">❯</tspan> <tspan fill="#1f2328">pahole -C devillish404</tspan></text>
 <rect x="20.0" y="270" width="85.0" height="44" fill="#0969da"/>
 <text x="26.0" y="297" class="m" font-size="11" fill="#ffffff" font-weight="700">identity</text>
-<rect x="105.0" y="270" width="85.0" height="44" fill="#54aeff"/>
+<rect x="105.0" y="270" width="106.25" height="44" fill="#54aeff"/>
 <text x="111.0" y="297" class="m" font-size="11" fill="#1f2328" font-weight="700">shipped</text>
-<rect x="190.0" y="270" width="21.25" height="44" fill="#fb8f44"/>
-<rect x="211.25" y="270" width="63.75" height="44" fill="#b6e3ff"/>
-<text x="217.25" y="297" class="m" font-size="11" fill="#1f2328" font-weight="700">learn</text>
+<rect x="211.25" y="270" width="21.25" height="44" fill="#fb8f44"/>
+<rect x="232.5" y="270" width="42.5" height="44" fill="#b6e3ff"/>
+<text x="238.5" y="297" class="m" font-size="11" fill="#1f2328" font-weight="700">learn</text>
 <rect x="275.0" y="270" width="85.0" height="44" fill="url(#hatch)"/>
 <text x="281.0" y="297" class="m" font-size="11" fill="#1f2328" font-weight="700">404</text>
 <rect x="20" y="270" width="340.0" height="44" fill="none" stroke="#d0d7de" rx="3"/>

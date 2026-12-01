@@ -9,10 +9,10 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/header-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img src="assets/header-dark.svg" width="100%" alt="Terminal window. whoami prints: Nidesh Ahilan, devillish404, Computer Science 3rd year at BITS Pilani. I build software that fails closed. Next stop: low-level C++. Below it, pahole draws a 64-byte struct devillish404 as one cache line: identity, four shipped projects, a Codeforces rating, two learning topics, and 16 bytes of padding reserved for an order book engine that isn't built yet.">
+  <img src="assets/header-dark.svg" width="100%" alt="Terminal window. whoami prints: Nidesh Ahilan, devillish404, Computer Science 3rd year at BITS Pilani. I build software that fails closed. Next stop: low-level C++. Below it, pahole draws a 64-byte struct devillish404 as one cache line: identity, five shipped projects, a Codeforces rating, two learning topics, and 16 bytes of padding reserved for an order book engine that isn't built yet.">
 </picture>
 
-I'm a third-year Computer Science student at BITS Pilani. Most of what I've shipped so far is product engineering: the official BOSM 2026 website (BITS Pilani's sports fest) and a real-time 1v1 coding-duel platform. The work I'm proudest of is about **correctness when things go wrong**: a payments engine you can `kill -9` mid-payment and it still won't pay twice.
+I'm a third-year Computer Science student at BITS Pilani. Most of what I've shipped so far is product engineering: the official BOSM 2026 website (BITS Pilani's sports fest) and a real-time 1v1 coding-duel platform. On the ML side, I've worked on a cross-city crime-prediction study that's being written up as an IEEE paper. The work I'm proudest of is about **correctness when things go wrong**: a payments engine you can `kill -9` mid-payment and it still won't pay twice.
 
 That's the thread I'm following down the stack, toward low-level C++ and the internals of LLM inference. I'm aiming at **ML and systems** roles.
 
@@ -23,7 +23,7 @@ That's the thread I'm following down the stack, toward low-level C++ and the int
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/audit-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/audit-light.svg">
-  <img src="assets/audit-dark.svg" width="100%" alt="Audit table. paypilot, bosm, code_duel, entity_res: executed. cf_rating: reconciled weekly from the Codeforces API. order_book: pending, not claimed. Summary: 0 claims without evidence.">
+  <img src="assets/audit-dark.svg" width="100%" alt="Audit table. paypilot, bosm, code_duel, entity_res, atm_paper: executed. cf_rating: reconciled weekly from the Codeforces API. order_book: pending, not claimed. Summary: 0 claims without evidence.">
 </picture>
 
 <sub>Every line on this page maps to a repo, a commit count or a public API. Anything I can't back up yet is marked <b>PENDING</b> rather than listed as a skill. That rule comes from PayPilot, below.</sub>
@@ -75,6 +75,19 @@ The official website of BOSM 2026, BITS Pilani's inter-college sports festival. 
 
 Business entity resolution: find the same business across three noisy sources, using only the supplied data (no external lookups). The pipeline normalizes names and addresses, including transliterating Indic scripts. Blocking then generates candidate pairs, and a gradient-boosted classifier (HistGradientBoosting or XGBoost) scores them. The match threshold is tuned on an entity-level split against the competition's macro F<sub>0.5</sub>. Diagnostic scripts measure blocking recall and surface the true pairs it missed.
 
+### `atm-paper/` · do crime predictors transfer across cities?
+
+**[devillish404/ATM_Paper](https://github.com/devillish404/ATM_Paper)** · Python · scikit-learn · LightGBM · XGBoost · team research · IEEE paper draft
+
+A study of robbery and burglary near ATMs in New York City, Chicago and Los Angeles. It asks whether place attributes help predict crime near an ATM once you already know the past crime there. The attributes are street lighting (311 outage reports), bars and liquor stores, night-time activity, police stations, highways, branch hours and ATM age. It also asks whether a model trained on NYC still works in Chicago and LA. Everything is built from public data: monthly historical OpenStreetMap snapshots, city crime and 311 records, census and FDIC data. Together they give 1,790 ATM site-years.
+
+How it stays honest:
+
+- **Rules before results.** The protocol was committed to Git before any outcome was seen, and the primary test was run once. Each later change is a numbered amendment.
+- **No spatial leakage.** Cross-validation folds are purged by distance, so nearby ATMs can't sit on both sides of a split.
+- **A negative result, reported as one.** Trained on NYC and tested on Chicago, the attribute models did worse than the past-crime baseline: average precision 0.712 (logistic) and 0.731 (LightGBM) against 0.764. Every follow-up after that is labelled exploratory.
+- **Reproducible.** Every raw download is SHA-256 checksummed, and all eight earlier iterations of the study are kept in `archive/`.
+
 ### `nalanda-scrapper/`
 
 private · Python
@@ -91,6 +104,7 @@ SHIPS WITH
   react, tanstack, zustand   frontend (BOSM)
   next.js                    frontend
   python, sqlite             backend, data (PayPilot)
+  scikit-learn, lightgbm     ml research (ATM paper)
   c++                        contest code (Codeforces)
   go                         a little
 

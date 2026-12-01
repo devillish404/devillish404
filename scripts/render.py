@@ -90,8 +90,8 @@ def header(d, c):
     for off in (0, 16, 32, 48, 64):
         anchor = "end" if off == 64 else ("start" if off == 0 else "middle")
         out.append(t(x0 + off * bw, top - 8, f"0x{off:02x}", c["faint"], 11, anchor=anchor))
-    segs = [(0, 16, "identity", "char[16]"), (16, 32, "shipped", "project[4]"),
-            (32, 36, "cf", "u32"), (36, 48, "learning", "topic[2]")]
+    segs = [(0, 16, "identity", "char[16]"), (16, 36, "shipped", "project[5]"),
+            (36, 40, "cf", "u32"), (40, 48, "learning", "topic[2]")]
     for i, (a, b, name, typ) in enumerate(segs):
         fill, ink = c["seg"][i]
         x, w = x0 + a * bw, (b - a) * bw
@@ -104,15 +104,15 @@ def header(d, c):
                + t(px + 10, top + 22, "__pad", c["fg"], 12, weight="700")
                + t(px + 10, top + 44, "404: not found yet", c["muted"], 11) + "</g>")
     out.append(f'<rect x="{x0}" y="{top}" width="{64 * bw}" height="{hgt}" fill="none" stroke="{c["border"]}" rx="3"/>')
-    for a in (16, 32, 36, 48):
+    for a in (16, 36, 40, 48):
         out.append(f'<line x1="{x0 + a * bw}" y1="{top}" x2="{x0 + a * bw}" y2="{top + hgt}" stroke="{c["bg"]}" stroke-width="1.5"/>')
 
     cf = d["cf"]
     rows = [
         ("char", "identity[16];", "0", "16", c["blue"], f'"{d["name"]}"'),
-        ("project_t", "shipped[4];", "16", "16", c["blue"], "paypilot, bosm, code_duel, entity_res"),
-        ("uint32_t", "cf_rating;", "32", "4", c["orange"], f'{cf["rating"]}  // {cf["rank"]}, auto-updated'),
-        ("topic_t", "learning[2];", "36", "12", c["blue"], "low_level_cpp, transformers"),
+        ("project_t", "shipped[5];", "16", "20", c["blue"], "paypilot, bosm, code_duel, entity_res, atm_paper"),
+        ("uint32_t", "cf_rating;", "36", "4", c["orange"], f'{cf["rating"]}  // {cf["rank"]}, auto-updated'),
+        ("topic_t", "learning[2];", "40", "8", c["blue"], "low_level_cpp, transformers"),
         ("char", "__pad[16];", "48", "16", c["muted"], "reserved: order_book_engine"),
     ]
     y = 392
@@ -130,7 +130,7 @@ def header(d, c):
     defs = (f'<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<rect width="10" height="10" fill="{c["hatch"][0]}"/><rect width="5" height="10" fill="{c["hatch"][1]}"/></pattern></defs>')
     label = (f'Terminal: whoami prints {d["name"]}, {d["school"]}. "{d["tagline"]}" '
-             f'Then pahole shows a 64-byte struct devillish404: identity, four shipped projects, '
+             f'Then pahole shows a 64-byte struct devillish404: identity, five shipped projects, '
              f'Codeforces rating {cf["rating"]}, two learning topics, and 16 bytes of padding reserved for an order book engine that is not built yet.')
     return window(c, h, "devillish404@bits-pilani: ~ — bash", defs + "\n".join(out), label)
 
@@ -187,7 +187,7 @@ def header_compact(d, c):
         out.append(t(x, 206, escape(rest), c["fg"], 15, cls="s"))
     out.append(prompt(c, 248, "pahole -C devillish404", x, 14))
     bw, top, hgt = (CW - 2 * x) / 64, 270, 44
-    segs = [(0, 16, "identity"), (16, 32, "shipped"), (32, 36, ""), (36, 48, "learn")]
+    segs = [(0, 16, "identity"), (16, 36, "shipped"), (36, 40, ""), (40, 48, "learn")]
     for i, (a, b, name) in enumerate(segs):
         fill, ink = c["seg"][i]
         out.append(f'<rect x="{x + a * bw}" y="{top}" width="{(b - a) * bw}" height="{hgt}" fill="{fill}"/>')
